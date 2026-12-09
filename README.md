@@ -18,6 +18,17 @@ broth silky, the peanut butter makes it rich, chilli crisp and lime cut
 through it, and the crispy garlic and spring onions finish it with crunch
 and freshness.
 
+## Why this upgrade
+
+- One pack only, and nothing beyond pantry staples: a soft egg, a
+  spoonful of peanut butter, chilli crisp, a squeeze of lime, crispy
+  garlic and spring onions.
+- The egg turns the broth silky; the peanut butter makes it rich;
+  chilli crisp and lime cut through the richness; the crispy garlic
+  and spring onions finish it with crunch and freshness.
+- 149 of the 180 allowed characters, one line: fits the cap with
+  31 characters to spare, no trimming needed.
+
 ## Run it
 
 Python 3, standard library only, no network.
@@ -31,6 +42,14 @@ MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py  # writes /tmp/out/entry.txt
 180 characters, writes it (UTF-8, mode 0644) to `entry.txt` in the output
 directory and prints it. It exits with an error if the line is empty or too
 long. Every run produces the same bytes.
+
+## Checks done
+
+- Ran `main.py` twice with a temporary output directory: exit 0 both
+  times, outputs byte-identical to each other and to `entry.txt`
+  (sha256 `21252b2e81530550b4a0cdcdd4c79b8b3ab20a6778d3a272e766d0e8f33ff3c8`).
+- Empty `entry.txt`: exit 1, error printed, no output file created.
+- Entry of 181 characters: exit 1, error printed, no output file created.
 
 ## License
 
